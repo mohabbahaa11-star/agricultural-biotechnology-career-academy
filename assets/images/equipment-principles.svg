@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="title description">
+  <title id="title">رسومات تعليمية لمبادئ أربعة أجهزة معملية</title>
+  <desc id="description">رسوم تخطيطية أصلية للأوتوكلاف والحاضنة والميزان التحليلي ومسار جهاز الكروماتوغرافيا مع مطياف الكتلة. لا تمثل طرازات تجارية.</desc>
+  <rect width="1000" height="560" rx="24" fill="#eff4ef"/>
+  <text x="500" y="46" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#1b3027" direction="rtl">مبادئ الأجهزة — رسم توضيحي وليس صورة لطراز حقيقي</text>
+
+  <g font-family="Arial,sans-serif" fill="#1b3027" stroke="#28744f" stroke-width="4">
+    <rect x="48" y="82" width="426" height="198" rx="16" fill="#fff"/>
+    <rect x="526" y="82" width="426" height="198" rx="16" fill="#fff"/>
+    <rect x="48" y="304" width="426" height="198" rx="16" fill="#fff"/>
+    <rect x="526" y="304" width="426" height="198" rx="16" fill="#fff"/>
+  </g>
+
+  <g stroke="#28744f" stroke-width="5" fill="#e5f0e8">
+    <rect x="90" y="122" width="130" height="104" rx="8"/>
+    <path d="M111 153h88M111 177h88M111 201h88" fill="none"/>
+    <circle cx="258" cy="145" r="20" fill="#fff"/>
+    <path d="M258 145l10-9M244 181h29" fill="none"/>
+    <rect x="566" y="120" width="132" height="110" rx="8"/>
+    <path d="M582 155h100M582 184h100M582 211h100" fill="none"/>
+    <path d="M650 132v17" fill="none"/>
+    <rect x="115" y="340" width="152" height="16" rx="5"/>
+    <path d="M153 357l-15 76h104l-15-76" fill="none"/>
+    <rect x="160" y="395" width="68" height="24" rx="4" fill="#fff"/>
+    <rect x="566" y="353" width="72" height="92" rx="7"/>
+    <rect x="674" y="373" width="72" height="72" rx="7"/>
+    <rect x="782" y="329" width="98" height="116" rx="7"/>
+    <path d="M638 399h36M746 409h36" fill="none"/>
+  </g>
+
+  <g font-family="Arial,sans-serif" fill="#1b3027" text-anchor="middle" direction="rtl">
+    <text x="350" y="249" font-size="24" font-weight="700">Autoclave</text>
+    <text x="350" y="274" font-size="18">بخار · دورة موثقة</text>
+    <text x="792" y="249" font-size="24" font-weight="700">Incubator</text>
+    <text x="792" y="274" font-size="18">حضانة · سجل حرارة</text>
+    <text x="350" y="473" font-size="22" font-weight="700">Analytical Balance</text>
+    <text x="350" y="497" font-size="18">وزن · تحقق ومعايرة</text>
+    <text x="790" y="473" font-size="24" font-weight="700">LC-MS/MS</text>
+    <text x="790" y="497" font-size="18">فصل · قياس كتلي</text>
+  </g>
+</svg>

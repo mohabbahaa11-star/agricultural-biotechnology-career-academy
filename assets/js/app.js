@@ -7,7 +7,8 @@ const STORAGE = {
   completed: "academy.completed.v2",
   plan: "academy.plan.v2",
   quiz: "academy.quiz-results.v2",
-  assessments: "academy.assessment-results.v2"
+  assessments: "academy.assessment-results.v2",
+  virtual: "academy.virtual-case.v1"
 };
 
 function readStore(key, fallback) {
@@ -32,7 +33,7 @@ function writeStore(key, value) {
 const navGroups = [
   { name: "البداية", items: [["dashboard", "الرئيسية"], ["start", "ابدئي من هنا"], ["workflow", "رحلة المحصول للتصدير"], ["plan", "خطة 7 أيام"]] },
   { name: "المعامل", items: [["microbiology", "معمل الميكروبيولوجي"], ["chemistry", "معمل الكيمياء"], ["equipment", "الأجهزة المعملية"], ["exportqc", "تدفق عينة التصدير"]] },
-  { name: "التدريب العملي", items: [["practical", "المحاكاة التفاعلية"], ["documents", "نماذج المستندات"], ["trouble", "حل المشكلات"], ["qcqa", "الجودة والاعتماد"]] },
+  { name: "التدريب العملي", items: [["practical", "المحاكاة التفاعلية"], ["trainingmanual", "دليل التدريب العملي"], ["documents", "نماذج المستندات"], ["trouble", "حل المشكلات"], ["qcqa", "الجودة والاعتماد"]] },
   { name: "متطلبات التصدير", items: [["exportreq", "اشتراطات التصدير"], ["cropstable", "جدول المحاصيل والأسواق"], ["standards", "المواصفات والقوانين"]] },
   { name: "المهنة والمقابلة", items: [["careers", "المهارات والمسارات المهنية"], ["interview", "أسئلة المقابلات"], ["mock", "مقابلة تجريبية"], ["references", "المراجع وResources"]] }
 ];
@@ -69,6 +70,7 @@ const resources = {
   qcqa: [["ضبط الجودة وضمانها", "quality", "التوثيق، النتائج غير المطابقة، المعايرة، وCAPA.", "research/quality_assurance_report.md"]],
   careers: [["مسارات الوظائف", "careers", "التقديم لوظائف مبتدئة بصدق ووضوح حول خبرة الخريجة.", "research/egyptian_agricultural_biotechnology_industry_report.md"]],
   interview: [["أسئلة HR", "hr", "نماذج إجابات صادقة ومناسبة لخريجة حديثة.", "interview/hr_questions.md"], ["الأسئلة الفنية", "technical", "مفاهيم المقابلة الفنية والإجابة الآمنة.", "interview/technical_questions.md"], ["السيناريوهات العملية", "scenarios", "30 موقفًا عمليًا والتصرف المنظم.", "interview/practical_scenarios.md"]],
+  trainingmanual: [["دليل التدريب العملي لمحطة التصدير", "field guide", "شرح مسار العينة، طرق العد والكشف، الأوساط، الكيمياء، الأجهزة، QC، الحسابات وحالات المحاصيل.", "learning/export_station_practical_course.md"]],
   mock: [["المقابلات التجريبية", "mock", "مقابلات HR وفنية وتطبيقية مع مراجعة الإجابة.", "interview/mock_interviews.md"]],
   companies: [["قاعدة جهات ومختبرات", "companies", "تصنيف حذر مع فصل الحقائق المؤكدة عن المجهول.", "research/egyptian_companies_database.md"], ["تقرير السوق المصري", "market", "السوق والمهارات والوظائف والتحديات.", "research/egyptian_agricultural_biotechnology_industry_report.md"]],
   alqady: [["بحث شركة القاضي", "alqady", "الهوية والفروع والمنتجات المثبتة والمعلومات التي تحتاج لتأكيد.", "research/al_qady_company_research.md"]],
@@ -134,6 +136,14 @@ const lessons = {
     ["Growth curve", "قياسات زمنية تربط النمو بالكثافة أو العدد القابل للحياة حسب التصميم."],
     ["Soil microbial analysis", "تحليل يعتمد على نوع العينة والهدف والطريقة؛ العينات البيئية مجهولة الخطر ليست تدريبًا منزليًا."],
     ["PCR / ELISA / gel", "فهم مبدأ الكشف والضوابط وتفسير النتائج؛ أي عمل عملي يلتزم بإشراف ومختبر مناسب."]
+  ],
+  trainingmanual: [
+    ["من استلام العينة للتقرير", "سلسلة الحيازة، أدوار الفني والمشرف والجودة، وقواعد التصعيد."],
+    ["ميكروبيولوجي المحاصيل والمياه", "11 درسًا عن العد والكشف والمؤشرات مع الحسابات والحدود الآمنة للتدريب."],
+    ["الكيمياء وPesticide Residues", "MRL وLOD/LOQ وQuEChERS وLC-MS/MS وGC-MS/MS مع حسابات افتراضية."],
+    ["الأوساط والأجهزة", "مبدأ الاستخدام والقراءة وضبط الجودة ومصادر الخطأ."],
+    ["محاكاة وحالات", "فراولة و6 محاصيل أخرى ببيانات افتراضية ومواقف QC."],
+    ["التوثيق والمقابلات والمراجع", "نماذج تقرير وإجابات مهنية ومراجع يلزم التحقق من نسختها."]
   ]
 };
 
@@ -594,6 +604,7 @@ function renderEquipment() {
   const query = $("#equipmentSearch")?.value || "";
   const matches = equipment.filter(item => item.join(" ").toLocaleLowerCase().includes(query.toLocaleLowerCase()));
   return `${sectionHeader("الأجهزة المعملية", "اختاري جهازًا لعرض الغرض والمبدأ وإرشادات الاستخدام الآمن.")}
+    <figure class="diagram-figure"><img src="assets/images/equipment-principles.svg" alt="رسوم تخطيطية تعليمية للأوتوكلاف والحاضنة والميزان التحليلي ومسار LC أو GC مع MS/MS؛ ليست صورًا لطرازات تجارية."><figcaption>رسم تعليمي أصلي للمبدأ؛ راجعي دليل المصنع لمعرفة أجزاء الطراز المستخدم في المعمل.</figcaption></figure>
     <div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="equipmentSearch" type="search" value="${escapeHtml(query)}" placeholder="ابحثي باسم الجهاز أو استخدامه" aria-label="بحث الأجهزة"></label></div>
     <p class="results-title">${matches.length} جهازًا</p>
     ${matches.length ? `<div class="grid">${matches.map((item, index) => card(item[0], item[2], { tag: item[1], actionLabel: "التفاصيل", className: "equipment-card", route: `equipment-${equipment.indexOf(item)}` })).join("")}</div>` : `<div class="empty-state">مفيش جهاز مطابق. جرّبي كلمة أبسط.</div>`}
@@ -831,12 +842,15 @@ function renderReferences() {
     ["ISO 7218", "https://www.iso.org/standard/38282.html"]
   ];
   return `${sectionHeader("المراجع ومصادر التعلم", "تحققي من النسخة الحالية قبل الاستخدام المهني أو التنظيمي.")}
-    ${sectionHeader("الدليل الكامل", "نسخة مفصلة ومصورة بالعربي المصري")}
+    ${sectionHeader("الدليل الكامل", "نسخة موسعة بالعربي المصري مع جداول وحسابات وروابط مرجعية")}
     <div class="grid">
-      ${card("اقرأ الدليل العملي الكامل", "افتحي الدليل العملي المصور لمحطات تصدير الحاصلات.", { href: "resources/Complete_Practical_Guide.pdf", tag: "PDF", actionLabel: "اقرأ الدليل الكامل" })}
+      ${card("اقرأ الدليل العملي الكامل", "افتحي الدليل التدريبي لمحطات تصدير الحاصلات.", { href: "resources/Complete_Practical_Guide.pdf", tag: "PDF", actionLabel: "اقرأ الدليل الكامل" })}
       ${card("حمّل الدليل العملي PDF", "نسخة PDF قابلة للقراءة والبحث والتحميل.", { href: "resources/Complete_Practical_Guide.pdf", tag: "تحميل", actionLabel: "حمّل الدليل PDF" })}
       ${card("نسخة Word", "نسخة قابلة للتعديل والنسخ والبحث.", { href: "resources/Complete_Practical_Guide.docx", tag: "DOCX", actionLabel: "حمّل نسخة Word" })}
       ${card("نسخة Markdown الاحتياطية", "نسخة نصية احتياطية للمحتوى.", { href: "resources/Complete_Practical_Guide.md", tag: "MD", actionLabel: "افتح النسخة النصية" })}
+      ${card("منهج التدريب العملي التفصيلي", "دليل رقمي إضافي يغطي العد والكشف والحسابات والكيمياء وسير العمل والحالات.", { href: "learning/export_station_practical_course.md", tag: "دليل", actionLabel: "افتحي المنهج" })}
+      ${card("تقرير مراجعة المحتوى", "ملاحظات دقيقة عن الفجوات والتغييرات والقيود العلمية والتنظيمية.", { href: "delivery/content_audit.md", tag: "Audit", actionLabel: "افتحي التقرير" })}
+      ${card("تقرير ضمان الجودة", "نتائج الاختبارات الفعلية وحدود ما لم يتم التحقق منه.", { href: "delivery/final_quality_assurance_report.md", tag: "QA", actionLabel: "افتحي التقرير" })}
     </div>
     <div class="grid">${sourceLinks.map(([name, href]) => card(name, "مصدر خارجي رسمي؛ يحتاج اتصالًا بالإنترنت.", { href, tag: "رابط رسمي", actionLabel: "فتح المصدر" })).join("")}</div>
     <div class="grid">${(resources.references || []).map(([name, tag, description, href]) => card(name, description, { href, tag, actionLabel: "افتحي الملف" })).join("")}</div>
@@ -888,6 +902,7 @@ function renderMicroDetail(id) {
       ${card("الجودة والسلامة", "Positive control وNegative control وMedia QC وSterility Check وCalibration وBiosafety وWaste Handling والتوثيق جزء من القبول أو رفض الاختبار.", { tag: "QC / Safety" })}
     </div>
     <div class="callout warning">تفاصيل الحضانة والإكثار لـSalmonella أوListeria لا تتحط كتعليمات منزلية من غير SOP معتمد وتقييم السلامة. النموذج هنا يشرح القرار العام فقط.</div>
+    <a class="btn secondary" href="learning/export_station_practical_course.md" target="_blank" rel="noopener">افتحي درس الميكروبيولوجي العملي والحسابات</a>
     <button class="btn" type="button" data-action="navigate" data-route="microbiology">رجوع لقائمة الاختبارات</button>`;
 }
 
@@ -912,6 +927,7 @@ function renderChemDetail(id) {
       ${card("الضبط والجودة", "Blank وCalibration curve وReference Material وSurrogate وSpike وRecovery وIon ratio أو Criteria حسب مرجع التحليل.", { tag: "QA" })}
     </div>
     ${test.id === "pesticides" ? `<div class="callout"><strong>LC-MS/MS مقابل GC-MS/MS:</strong> LC-MS/MS مناسب لمركبات شبه قطبية أو أقل تطايرًا؛ GC-MS/MS مناسب لمركبات متطايرة أو شبه متطايرة، والتوزيع النهائي يعتمد على المصفوفة والطريقة المعتمدة.</div>` : ""}
+    <a class="btn secondary" href="learning/export_station_practical_course.md" target="_blank" rel="noopener">افتحي الدليل العملي والحسابات</a>
     <button class="btn" type="button" data-action="navigate" data-route="chemistry">رجوع لقائمة الفحوص الكيميائية</button>`;
 }
 
@@ -956,22 +972,109 @@ function renderDocuments() {
     <div class="grid">${files.map(([name,filename,desc])=>card(name,desc,{href:`forms/${filename}`,tag:"قابل للتحميل",actionLabel:"تحميل النموذج"})).join("")}</div>`;
 }
 
+const virtualCaseSteps = [
+  {
+    title: "استلام العينة",
+    context: "بطاقة تدريبية: فراولة طازجة، الرمز TR-EDU-026، الدفعة LOT-FR-07، الختم سليم. خانة وقت الجمع فارغة.",
+    question: "إيه أول تصرف مهني قبل بدء التحليل؟",
+    options: ["أبدأ فورًا وأقدّر وقت الجمع من وقت الوصول", "أحجز العينة مؤقتًا وأطلب استكمالًا موثقًا للبيانات الناقصة", "أرفضها تلقائيًا من غير مراجعة معيار القبول"],
+    answer: 1,
+    explain: "الوقت قد يؤثر على صلاحية العينة وربطها بالدفعة. وثّقي النقص واتبعي معيار القبول؛ لا تخمني ولا ترفضي دون أساس."
+  },
+  {
+    title: "تحديد نطاق الاختبار",
+    context: "الطلب يذكر عدًا ميكروبيًا عامًا وفحص متبقيات، لكنه لا يحدد السوق المستورد أو قائمة المواد أو مرجع المقارنة.",
+    question: "إيه المعلومة الأهم لاستكمال خطة الفحوص؟",
+    options: ["اختيار كل الاختبارات المتاحة", "التحقق من وجهة الشحنة ومتطلبات العميل وقائمة المواد والطريقة المعتمدة", "استخدام متطلبات الشحنة السابقة تلقائيًا"],
+    answer: 1,
+    explain: "الاختبار يُختار من طلب واضح وتقييم مخاطر وشرط سوق موثق. الشحنة السابقة لا تثبت أن متطلباتها تنطبق هنا."
+  },
+  {
+    title: "كشف ولا عد؟",
+    context: "الطلب يطلب تقدير الحمل الهوائي القابل للنمو، ولا يذكر ممرضًا مستهدفًا.",
+    question: "أي وصف للنتيجة يناسب الهدف؟",
+    options: ["Enumeration بوحدة CFU مع الطريقة", "Detected/Not detected لممرض غير مذكور", "إعلان أن المنتج خالٍ من كل الميكروبات"],
+    answer: 0,
+    explain: "العد العام يعطي تقديرًا مرتبطًا بوسط وظروف الطريقة. لا يثبت غياب الممرضات ولا خلو المنتج من كل الميكروبات."
+  },
+  {
+    title: "اختيار منصة القياس",
+    context: "ورقة الطريقة المعتمدة داخل الحالة التعليمية تسند المركب المستهدف إلى LC-MS/MS.",
+    question: "أي جهاز تتبعيه في سجل العمل؟",
+    options: ["Refractometer؛ لأنه يقيس المواد الذائبة", "LC-MS/MS وفق الطريقة المعتمدة، مع رقم الجهاز وحالة النظام", "أي جهاز متاح ثم أحول الإشارة حسابيًا"],
+    answer: 1,
+    explain: "اختيار الجهاز يتبع الطريقة والتحقق للمركب والمصفوفة. LC-MS/MS هنا معلومة محددة في ورقة الطريقة؛ لا يُختار الجهاز من الاسم وحده."
+  },
+  {
+    title: "ترتيب مسار العمل",
+    context: "المطلوب ربط هوية العينة بالنتيجة ومنع التلوث والتبديل بين قسم الميكروبيولوجي والكيمياء.",
+    question: "ما التسلسل الأكثر سلامة؟",
+    options: ["بدء القياس، ثم تعريف العينة عند ظهور النتيجة", "تأكيد الهوية والطلب، ثم تقسيم/تحضير وفق SOP، ثم التحليل والـQC والمراجعة والتقرير", "كتابة النتيجة المتوقعة ثم اختيار الطريقة"],
+    answer: 1,
+    explain: "الهوية والطلب يسبقان التنفيذ؛ توثيق التحضير والضوابط والمراجعة يمنع نتيجة صحيحة على عينة خاطئة أو تشغيل غير صالح."
+  },
+  {
+    title: "حساب عد تدريبي",
+    context: "بيانات افتراضية: العد 48 مستعمرة، التخفيف الكلي 10⁻⁴ من العينة الأصلية، والحجم المزروع 0.1 mL.",
+    question: "اكتبي النتيجة الحسابية التقريبية بوحدة CFU/g.",
+    numericAnswer: 4800000,
+    explain: "الحساب: 48 ÷ (10⁻⁴ × 0.1) = 4,800,000، أي 4.8×10⁶ CFU/g. الرقم صالح كتمرين فقط؛ تحققي من نطاق العد وقواعد الطريقة والمكررات والـQC قبل التقرير."
+  },
+  {
+    title: "مراجعة ضبط الجودة",
+    context: "في تشغيل متبقيات المبيدات الافتراضي ظهرت إشارة للمركب المستهدف في الـblank.",
+    question: "إزاي تتعاملي مع التشغيل؟",
+    options: ["أطرح إشارة الـblank يدويًا وأصدر النتائج", "أوقف إصدار النتائج المتأثرة، أحفظ البيانات وأفتح مراجعة موثقة لمصدر التلوث", "أكرر عينات العميل فقط لحد ما يختفي الأثر"],
+    answer: 1,
+    explain: "الـblank الملوث يثير احتمال تلوث تحضير أو carryover. لا تصحيح يدوي ولا تكرار انتقائي؛ يلزم تحديد مدى التأثر وموافقة وخطة إعادة حسب SOP."
+  },
+  {
+    title: "تفسير MRL",
+    context: "نتيجة افتراضية 0.040 mg/kg محسوبة، لكن السوق والنسخة الحالية لقاعدة MRL وتعريف residue غير موجودة في الطلب.",
+    question: "هل نقدر نعلن مطابقة قانونية؟",
+    options: ["نعم، لأن الرقم صغير", "لا؛ نطلب مرجع السوق والسلعة والتشريع الساري ونعلّق حكم المطابقة لحين التحقق", "نقارنها بحد من محصول مختلف"],
+    answer: 1,
+    explain: "لا توجد قيمة عامة صالحة لكل محصول وسوق. الرقم التدريبي ليس حدًا قانونيًا، والنتيجة الكيميائية لا تكفي لحكم المطابقة."
+  },
+  {
+    title: "كتابة التقرير",
+    context: "النتيجة الحسابية موجودة، والطريقة لها LOQ محدد، لكن الـblank فشل.",
+    question: "ما التصرف الصحيح في التقرير؟",
+    options: ["إصدار النتيجة والوحدة فقط", "عدم إصدار نتيجة نهائية قبل حسم صلاحية التشغيل؛ وثّقي الطريقة والـQC والانحراف عند الحاجة", "إخفاء حالة الـblank من التقرير والسجل"],
+    answer: 1,
+    explain: "صلاحية نتيجة العينة تعتمد على قبول الضوابط. التقرير لا يحذف قيدًا يؤثر على النتيجة، والبيانات الخام تبقى محفوظة."
+  },
+  {
+    title: "قرار الدفعة",
+    context: "الـQC فاشل ومرجع السوق غير مؤكد؛ لا توجد نتيجة صالحة للمقارنة بعد.",
+    question: "إيه القرار التدريبي الآمن؟",
+    options: ["Release لأن المحصول سليم ظاهريًا", "Hold للنتيجة/الشحنة حسب صلاحية المنشأة، والتصعيد للمخول دون حكم قانوني مسبق", "Reject قانونيًا بناءً على نتيجة تشغيل غير صالح"],
+    answer: 1,
+    explain: "لا إفراج ولا رفض قانوني من بيانات غير صالحة. صاحب الصلاحية يقرر الاحتجاز لحين استكمال تحقيق ونتيجة موثوقة والتحقق من الشرط."
+  }
+];
+
 function renderPractical() {
-  const state=appState.virtual || {step:0,answers:{},score:0,complete:false};
+  const state=appState.virtual || readStore(STORAGE.virtual, {step:0,score:0,complete:false,responses:[]});
   appState.virtual=state;
-  const scenarios=[
-    {title:"تدريب: ميكروبيولوجي محطة فراولة",steps:["مراجعة بيانات العينة","تحديد الاختبارات المناسبة","اختيار الجهاز والوسط","متابعة العملية والجودة","تفسير النتيجة وقرار D/ND"],question:"العينة وصلت برقم دفعة ولا ورقة Chain of Custody. التصرف الأول؟",options:["إعادة الاختبار قبل تسجيل العينة","تسجيل العينة وتسجيل الانقطاع وحجز العمل لحين تأكيد الهوية","تجاهل الورقة وتكملة الاختبار","تحديد النتيجة بناءً على شكل العينة"],answer:1,explain:"هوية العينة وسلسلة الحيازة شرطان قبل الاختبار؛ فالأولوية لتأكيد الهوية والحالة وتوثيق الحجز."},
-    {title:"تدريب: كيمياء متبقيات",steps:["استلام العينة ممثلة","اختيار LC-MS/MS أو GC-MS/MS حسب الطريقة","تشغيل blank وcalibration وcontrols","مراجعة recovery وion ratios","مقارنة النتيجة بالمرجع المتحقق"],question:"طريقة التحليل تحتاج عينة ممثلة 2 كجم، وصلت 200 جم فقط. التصرف؟",options:["نكمّل ونخمن باقي الكمية","نرفض العينة أو نحجزها حسب معايير القبول ونطلب عينة ممثلة","نحسب النتيجة على 200 جم ونضيف حد المخفف","نكرر الفحص 10 مرات"],answer:1,explain:"كمية العينة غير المناسبة تؤثر تمثيلية النتيجة. نطبق معايير القبول ونطلب عينة تمثل الرسالة أو نرفض وفق الإجراء المعتمد."}
-  ];
-  const scenario=state.scenario||0;
-  const s=scenarios[scenario];
   if(state.complete) {
     return `${sectionHeader("نتيجة المحاكاة الافتراضية", "تعليمية وليست تحليلًا حقيقيًا")}
-      <article class="assessment-card"><h2>النتيجة: ${state.score}/2</h2><p>كل قرار تمرن عليه مرتبط بالعينة والجودة والشرط المعتمد، وليس شهادة أو تقرير نتائج حقيقة.</p><button class="btn" type="button" data-action="virtual-reset">إعادة المحاكاة</button></article>`;
+      <article class="assessment-card"><h2>النتيجة: ${state.score}/${virtualCaseSteps.length}</h2><p>كل رقم في الحالة افتراضي. النجاح هنا لا يثبت كفاءة عملية ولا يصدر تقريرًا أو شهادة.</p>
+        <ol>${state.responses.map((response,index)=>`<li>${escapeHtml(virtualCaseSteps[index].title)} — ${response.correct?"قرار صحيح":"راجعي القرار"}: ${escapeHtml(virtualCaseSteps[index].explain)}</li>`).join("")}</ol>
+        <button class="btn" type="button" data-action="virtual-reset">إعادة المحاكاة من البداية</button></article>`;
   }
-  return `${sectionHeader(s.title, "بيانات افتراضية للتدريب فقط")}
-    <article class="card"><span class="tag">خطوات العمل</span><ol>${s.steps.map(step=>`<li>${escapeHtml(step)}</li>`).join("")}</ol></article>
-    <article class="assessment-card"><h2>${escapeHtml(s.question)}</h2><div class="options">${s.options.map((option,index)=>`<button class="option" type="button" data-action="virtual-answer" data-index="${index}">${escapeHtml(option)}</button>`).join("")}</div>${state.feedback ? `<div class="feedback">${escapeHtml(state.feedback)}</div>` : ""}${state.feedback ? `<button class="btn" type="button" data-action="virtual-next">${scenario===0?"انتقل لمحاكاة الكيمياء":"عرض النتيجة"}</button>` : ""}</article>`;
+  const step=Math.min(state.step || 0, virtualCaseSteps.length - 1);
+  const item=virtualCaseSteps[step];
+  const response=state.responses[step];
+  return `${sectionHeader("محاكاة محطة فراولة: من الاستلام للتقرير", "بيانات افتراضية للتدريب فقط")}
+    <div class="progress-track" role="progressbar" aria-label="تقدم المحاكاة" aria-valuemin="0" aria-valuemax="${virtualCaseSteps.length}" aria-valuenow="${step}"><span style="width:${(step/virtualCaseSteps.length)*100}%"></span></div>
+    <p class="muted">المرحلة ${step+1} من ${virtualCaseSteps.length} · ${escapeHtml(item.title)}</p>
+    <article class="card"><span class="tag">بيانات افتراضية فقط</span><p>${escapeHtml(item.context)}</p></article>
+    <article class="assessment-card"><h2>${escapeHtml(item.question)}</h2>
+      ${item.options ? `<div class="options">${item.options.map((option,index)=>`<button class="option${response?.choice===index?(response.correct?" correct":" incorrect"):""}${response&&index===item.answer?" correct":""}" type="button" data-action="virtual-answer" data-index="${index}" aria-pressed="${response?.choice===index}" ${response?"disabled":""}>${escapeHtml(option)}</button>`).join("")}</div>` :
+        `<label class="field-label" for="virtualCalcAnswer">الإجابة التقريبية CFU/g</label><div class="input-row"><input id="virtualCalcAnswer" type="text" inputmode="decimal" autocomplete="off" placeholder="مثال: 4.8e6 أو 4800000" aria-describedby="virtualCalcHelp" ${response?`value="${escapeHtml(String(response.value))}" disabled`:""}><button class="btn" type="button" data-action="virtual-calc-answer" ${response?"disabled":""}>تحقق من الحساب</button></div><p id="virtualCalcHelp" class="muted">استخدمي الصيغة العددية أو scientific notation؛ الأرقام تعليمية.</p>`}
+      ${response?`<div class="feedback ${response.correct?"correct":"incorrect"}"><strong>${response.correct?"إجابة صحيحة":"راجعي القرار"}</strong><p>${escapeHtml(item.explain)}</p>${response.value!==undefined?`<p>إجابتك: ${escapeHtml(String(response.value))}</p>`:""}</div><button class="btn" type="button" data-action="virtual-next">${step===virtualCaseSteps.length-1?"إنهاء الحالة":"المرحلة التالية"}</button>`:""}
+    </article>`;
 }
 
 function renderSearchResults(query) {
@@ -1141,31 +1244,44 @@ function handleAction(button) {
     writeStore(STORAGE.plan, {});
     renderRoute("plan");
   } else if (action === "virtual-answer") {
+    const virtual = appState.virtual || readStore(STORAGE.virtual, {step:0,score:0,complete:false,responses:[]});
+    const item = virtualCaseSteps[virtual.step];
     const selected = Number(button.dataset.index);
-    const virtual = appState.virtual || {step:0,scenario:0,score:0,complete:false,feedback:""};
-    const scenarios=[
-      {answer:1,explain:"هوية العينة وسلسلة الحيازة شرطان قبل الاختبار؛ فالأولوية لتأكيد الهوية والحالة وتوثيق الحجز."},
-      {answer:1,explain:"كمية العينة غير المناسبة تؤثر تمثيلية النتيجة. نطبق معايير القبول ونطلب عينة تمثل الرسالة أو نرفض وفق الإجراء المعتمد."}
-    ];
-    const scenario=scenarios[virtual.scenario || 0];
-    if (selected===scenario.answer) virtual.score=(virtual.score||0)+1;
-    virtual.feedback=selected===scenario.answer ? `صح: ${scenario.explain}` : `راجع التصرف: ${scenario.explain}`;
-    appState.virtual=virtual;
+    if (!item?.options || virtual.responses?.[virtual.step] || !Number.isInteger(selected) || selected < 0 || selected >= item.options.length) return;
+    const correct = selected === item.answer;
+    virtual.responses = virtual.responses || [];
+    virtual.responses[virtual.step] = {choice:selected,correct};
+    if (correct) virtual.score += 1;
+    appState.virtual = virtual;
+    writeStore(STORAGE.virtual, virtual);
+    renderRoute("practical");
+  } else if (action === "virtual-calc-answer") {
+    const virtual = appState.virtual || readStore(STORAGE.virtual, {step:0,score:0,complete:false,responses:[]});
+    const item = virtualCaseSteps[virtual.step];
+    const raw = $("#virtualCalcAnswer")?.value.trim() || "";
+    const value = Number(raw.replaceAll(",", ""));
+    if (!item?.numericAnswer || virtual.responses?.[virtual.step] || !raw || !Number.isFinite(value)) {
+      showToast("اكتبي إجابة رقمية صالحة قبل التحقق.");
+      return;
+    }
+    const correct = Math.abs(value - item.numericAnswer) <= item.numericAnswer * 1e-6;
+    virtual.responses = virtual.responses || [];
+    virtual.responses[virtual.step] = {value:raw,correct};
+    if (correct) virtual.score += 1;
+    appState.virtual = virtual;
+    writeStore(STORAGE.virtual, virtual);
     renderRoute("practical");
   } else if (action === "virtual-next") {
-    const virtual=appState.virtual || {scenario:0,score:0};
-    if ((virtual.scenario || 0)===0) {
-      virtual.scenario=1;
-      virtual.feedback="";
-      appState.virtual=virtual;
-      renderRoute("practical");
-    } else {
-      virtual.complete=true;
-      appState.virtual=virtual;
-      renderRoute("practical");
-    }
+    const virtual = appState.virtual || readStore(STORAGE.virtual, null);
+    if (!virtual?.responses?.[virtual.step]) return;
+    if (virtual.step === virtualCaseSteps.length - 1) virtual.complete = true;
+    else virtual.step += 1;
+    appState.virtual = virtual;
+    writeStore(STORAGE.virtual, virtual);
+    renderRoute("practical");
   } else if (action === "virtual-reset") {
-    appState.virtual={step:0,scenario:0,score:0,complete:false,feedback:""};
+    appState.virtual={step:0,score:0,complete:false,responses:[]};
+    writeStore(STORAGE.virtual, appState.virtual);
     renderRoute("practical");
   }
 }
