@@ -842,11 +842,15 @@ function renderReferences() {
     ["ISO 7218", "https://www.iso.org/standard/38282.html"]
   ];
   return `${sectionHeader("المراجع ومصادر التعلم", "تحققي من النسخة الحالية قبل الاستخدام المهني أو التنظيمي.")}
-    ${sectionHeader("الدليل الكامل", "نسخة موسعة بالعربي المصري مع جداول وحسابات وروابط مرجعية")}
+    <section class="guide-downloads" aria-label="الدليل العملي الكامل">
+      ${sectionHeader("الدليل العملي الكامل", "اختاري فتح نسخة PDF مباشرة أو تنزيل نسخة Word القابلة للتعديل.")}
+      <div class="guide-actions">
+        <a class="btn" href="resources/Complete_Practical_Guide.pdf" target="_blank" rel="noopener">اقرأ الدليل PDF</a>
+        <a class="btn secondary" href="resources/Complete_Practical_Guide.docx" download="Complete_Practical_Guide.docx">حمّل الدليل Word</a>
+      </div>
+    </section>
+    ${sectionHeader("مصادر وملفات مساندة", "المناهج النصية وتقارير المراجعة والجودة.")}
     <div class="grid">
-      ${card("اقرأ الدليل العملي الكامل", "افتحي الدليل التدريبي لمحطات تصدير الحاصلات.", { href: "resources/Complete_Practical_Guide.pdf", tag: "PDF", actionLabel: "اقرأ الدليل الكامل" })}
-      ${card("حمّل الدليل العملي PDF", "نسخة PDF قابلة للقراءة والبحث والتحميل.", { href: "resources/Complete_Practical_Guide.pdf", tag: "تحميل", actionLabel: "حمّل الدليل PDF" })}
-      ${card("نسخة Word", "نسخة قابلة للتعديل والنسخ والبحث.", { href: "resources/Complete_Practical_Guide.docx", tag: "DOCX", actionLabel: "حمّل نسخة Word" })}
       ${card("نسخة Markdown الاحتياطية", "نسخة نصية احتياطية للمحتوى.", { href: "resources/Complete_Practical_Guide.md", tag: "MD", actionLabel: "افتح النسخة النصية" })}
       ${card("منهج التدريب العملي التفصيلي", "دليل رقمي إضافي يغطي العد والكشف والحسابات والكيمياء وسير العمل والحالات.", { href: "learning/export_station_practical_course.md", tag: "دليل", actionLabel: "افتحي المنهج" })}
       ${card("تقرير مراجعة المحتوى", "ملاحظات دقيقة عن الفجوات والتغييرات والقيود العلمية والتنظيمية.", { href: "delivery/content_audit.md", tag: "Audit", actionLabel: "افتحي التقرير" })}

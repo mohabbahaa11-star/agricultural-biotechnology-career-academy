@@ -65,6 +65,14 @@ class PracticalContentTests(unittest.TestCase):
         self.assertNotIn("ابدئي بالمعلومة ببساطة، اشرحي المصطلح الإنجليزي", GUIDE)
         self.assertIn("مقابلات موقفية حسب الوظيفة", GUIDE)
 
+    def test_guide_section_has_direct_read_and_download_actions(self):
+        section = APP.split('class="guide-downloads"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("الدليل العملي الكامل", section)
+        self.assertIn('href="resources/Complete_Practical_Guide.pdf"', section)
+        self.assertIn("اقرأ الدليل PDF", section)
+        self.assertIn('href="resources/Complete_Practical_Guide.docx" download=', section)
+        self.assertIn("حمّل الدليل Word", section)
+
 
 if __name__ == "__main__":
     unittest.main()
